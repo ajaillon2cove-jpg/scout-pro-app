@@ -2,12 +2,14 @@
 <!--
   Page de lancement de Scout Pro.
 
-  Sur Streamlit Cloud, la page aj-scout-pro.streamlit.app appartient à
-  Streamlit : son icône d'écran d'accueil et son manifeste sont ceux de
-  Streamlit, et l'appli tourne dans une iframe dont les <link> ne sont jamais
-  lus par le téléphone. Cette page porte NOS icônes et NOTRE manifeste, et
-  affiche l'appli en plein écran (?embed=true retire le cadre Streamlit).
-  C'est elle qu'on ajoute à l'écran d'accueil.
+  Depuis le 05/12/2026, l'appli est servie depuis Paris (serveur Oracle,
+  https://88-96-62-80.sslip.io — adresse provisoire, à remplacer ici par le
+  vrai domaine le jour venu). La page servie par Streamlit porte l'icône et
+  le manifeste de Streamlit ; cette page-ci porte NOS icônes et NOTRE
+  manifeste, et affiche l'appli en plein écran (?embed=true retire l'en-tête
+  Streamlit). C'est elle qu'on ajoute à l'écran d'accueil.
+  Streamlit Cloud (aj-scout-pro.streamlit.app) reste en secours jusqu'au
+  31/12/2026.
 
   La session de connexion vit côté serveur (session_state), rien dans le
   navigateur : l'iframe ne change rien à l'authentification.
@@ -28,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://aj-scout-pro.streamlit.app">
+  <link rel="preconnect" href="https://88-96-62-80.sslip.io">
   <style>
     html, body { margin: 0; height: 100%; background: #16181D; overflow: hidden; }
     iframe {
@@ -59,19 +61,19 @@
     <img src="icon-192.png" alt="">
     <h1>SCOUT PRO</h1>
     <p>Chargement…</p>
-    <a id="secours" href="https://aj-scout-pro.streamlit.app/">Ouvrir directement</a>
+    <a id="secours" href="https://88-96-62-80.sslip.io/">Ouvrir directement</a>
   </div>
   <iframe id="appli" title="Scout Pro"
-          src="https://aj-scout-pro.streamlit.app/~/+/?embed=true"
+          src="https://88-96-62-80.sslip.io/?embed=true"
           allow="clipboard-read; clipboard-write; fullscreen"></iframe>
   <script>
     var accueil = document.getElementById("accueil");
-    // Le cadre Streamlit se charge avant l'appli : on laisse l'écran d'accueil
-    // un instant de plus pour ne pas montrer une page vide.
+    // La page se charge avant l'appli : on laisse l'écran d'accueil un
+    // instant de plus pour ne pas montrer une page vide.
     document.getElementById("appli").addEventListener("load", function () {
       setTimeout(function () { accueil.classList.add("parti"); }, 1200);
     });
-    // Appli en veille (réveil ~30 s) ou réseau lent : on propose l'accès direct.
+    // Réseau lent ou serveur qui redémarre : on propose l'accès direct.
     setTimeout(function () { document.getElementById("secours").classList.add("visible"); }, 8000);
   </script>
 </body>
